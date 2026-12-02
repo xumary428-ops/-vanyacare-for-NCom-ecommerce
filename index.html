@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANYA Care — Official Customer Service & Store here</title>
+  <meta name="theme-color" content="#E6007E" />
+  <link rel="manifest" href="manifest.json" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            magenta: { DEFAULT: '#FF00A8', dark: '#D6008D', light: '#FFF0FA' },
+            darkcard: '#141416',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F6F6F6] text-neutral-900 antialiased selection:bg-magenta selection:text-white">
+
+  <!-- =====================================================================
+       BAGIAN 1: HERO & NAVIGASI BERBASIS LAYER GAMBAR SOURCE (100% PRESISI)
+       ===================================================================== -->
+  <section id="hero" class="relative w-full max-w-[480px] sm:max-w-[540px] mx-auto bg-black overflow-hidden shadow-2xl">
+    <div class="relative w-full aspect-[3/4]">
+      
+      <!-- Layer 0: Background Bumi (images/bumi bg.png) -->
+      <img src="assets/bumi bg.png" alt="Earth Background" class="ui-layer object-cover" />
+
+      <!-- Layer 1: Header Bar Magenta (1000170008.png) -->
+      <img src="" alt="Header Bar" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- Layer 2: Logo VANYA Care & HM.NHNP (1000170005.png) -->
+      <img src="" alt="VANYA Care Logo" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- Layer 3: Judul Utama Welcome (1000170006.png) -->
+      <img src="" alt="Welcome Headline" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- Layer 4: Sub-teks Layanan & Tagline Bawah (1000170007.png) -->
+      <img src="" alt="Customer Care Info" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- Layer 5: Kotak Latar Putih Floating Menu (1000170010.png) -->
+      <img src="" alt="Floating Box" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- Layer 6: Ikon Magenta Floating Menu (1000170009.png) -->
+      <img src="" alt="Floating Icons" class="ui-layer object-fill pointer-events-none" />
+
+      <!-- INTERACTIVE CLICK HOTSPOTS -->
+      <a href="#hero" aria-label="Beranda VANYA Care" class="absolute top-0 left-0 w-[45%] h-[6%] z-20"></a>
+
+      <!-- Hotspot 4 Ikon Menu Melayang di Sisi Kanan Tengah -->
+      <div class="absolute right-0 top-[35%] w-[8%] h-[18%] z-20 flex flex-col">
+        <button onclick="toggleDrawer()" title="Menu Layanan" class="w-full h-1/4 cursor-pointer hover:bg-magenta/10 transition"></button>
+        <button onclick="openModal('tracking')" title="Lacak Pesanan / Servis" class="w-full h-1/4 cursor-pointer hover:bg-magenta/10 transition"></button>
+        <button onclick="openModal('support')" title="Pusat Bantuan & Komplain" class="w-full h-1/4 cursor-pointer hover:bg-magenta/10 transition"></button>
+        <button onclick="openModal('account')" title="Akun / Login" class="w-full h-1/4 cursor-pointer hover:bg-magenta/10 transition"></button>
+      </div>
+
+      <!-- Tombol Scroll Halus ke Katalog Model Advan -->
+      <a href="#advan-flow" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-white/15 hover:bg-magenta text-white text-[11px] font-semibold backdrop-blur-md border border-white/25 transition">
+        Eksplor Layanan &amp; Produk ↓
+      </a>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BAGIAN 2: ALUR SLIDE KE BAWAH MODEL ADVAN (CARD-BASED MOBILE-FIRST UI)
+       ===================================================================== -->
+  <main id="advan-flow" class="max-w-[480px] sm:max-w-[540px] mx-auto px-3.5 py-6 space-y-5">
+
+    <!-- BLOK 1: SUB-HERO BANNER -->
+    <section class="rounded-3xl overflow-hidden bg-gradient-to-br from-[#FFF0F7] via-[#FFE2F1] to-[#FFD2EA] p-6 shadow-sm border border-pink-100">
+      <p class="text-xs font-bold text-magenta tracking-wide">VANYA Care &amp; Daily Productivity</p>
+      <h2 class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-neutral-900 leading-tight">
+        Layanan &amp; perangkat yang pas untuk harian kamu.
+      </h2>
+      <p class="mt-2.5 text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-xs">
+        official shop daily needs and Productivity centre HM.NHNP (NCom) and NCom E-commerce official shopee and tokopedia
+      </p>
+      <div class="mt-5">
+        <a href="#selector-card" class="inline-block px-6 py-3 rounded-full bg-magenta hover:bg-magenta-dark text-white font-bold text-xs sm:text-sm shadow-md transition">
+          Sesuaikan Kebutuhan-mu
+        </a>
+      </div>
+    </section>
+
+    <!-- BLOK 2: INTERACTIVE SELECTOR CARD -->
+    <section id="selector-card" class="bg-white rounded-3xl p-6 shadow-sm border border-neutral-200/70">
+      <h2 class="text-2xl font-extrabold text-neutral-900 leading-tight">
+        Sesuaikan dengan kebutuhan kamu.
+      </h2>
+      <p class="mt-1.5 text-xs sm:text-sm text-neutral-500">
+        Pilih layanan bantuan online atau kategori produk sebelum melanjutkan.
+      </p>
+
+      <div class="mt-5 grid grid-cols-2 gap-3">
+        <button onclick="selectFlow('service')" id="tab-service" class="text-left p-4 rounded-2xl border-2 border-magenta bg-magenta-light/50 transition">
+          <p class="text-base font-extrabold text-neutral-900">Online Care</p>
+          <p class="mt-2 text-[11px] text-neutral-600 leading-snug">
+            NCom Shopee, NHNP office &amp; SHINGHAO
+          </p>
+        </button>
+
+        <button onclick="selectFlow('product')" id="tab-product" class="text-left p-4 rounded-2xl border border-neutral-200 bg-neutral-50/70 hover:border-neutral-300 transition">
+          <p class="text-base font-extrabold text-neutral-900">Pre-Order</p>
+          <p class="mt-2 text-[11px] text-neutral-600 leading-snug">
+            Vanya M8 Fan &amp; Smartwatch EDGE 18
+          </p>
+        </button>
+      </div>
+
+      <div id="dynamic-cards" class="mt-5 space-y-4">
+        <div class="service-item rounded-2xl border border-neutral-200 p-4 bg-white">
+          <div class="h-36 rounded-xl bg-neutral-900 text-white p-5 flex flex-col justify-between relative overflow-hidden">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-magenta">Official Protection</span>
+            <div>
+              <h3 class="text-lg font-extrabold">Klaim &amp; Bantuan NCom / Ncare</h3>
+              <p class="text-[11px] text-neutral-300">Fast service &amp; shopping priority protection</p>
+            </div>
+          </div>
+          <div class="mt-4">
+            <h4 class="text-base font-extrabold text-neutral-900">Online Customer Service</h4>
+            <p class="text-xs text-neutral-500 mt-0.5">Shopee NCom • NHNP Office • SHINGHAO Home Made</p>
+            <button onclick="openModal('support', 'Online Customer Service')" class="mt-4 w-full py-3 rounded-full bg-neutral-900 hover:bg-magenta text-white text-xs font-bold transition">
+              Ajukan Layanan →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOK 3: KARTU PREVIEW PRODUK 1 -->
+    <section class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70">
+      <div class="bg-[#E8E8EA] rounded-2xl p-6 flex flex-col items-center justify-center relative overflow-hidden">
+        <span class="self-start px-2.5 py-0.5 rounded-full bg-magenta text-white text-[10px] font-bold">Inspired by magenta</span>
+        <img src="assets/m8.png" onerror="this.src='https:" alt="Vanya M8 Portable Fan" class="my-4 h-44 object-contain rounded-xl" />
+      </div>
+      <div class="px-2 pt-4 pb-2">
+        <h3 class="text-lg font-extrabold text-neutral-900">Vanya M8 Portable Fan</h3>
+        <p class="text-xs text-neutral-500 mt-0.5">High turbo fan cooler • Gratis dompet &amp; gantungan kunci</p>
+        <p class="text-xs text-neutral-700 font-semibold mt-1">3300mAh • Turbo 5 speed Maxx</p>
+        <a href="#detail-m8" class="mt-4 block text-center w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-xs font-bold transition">
+          Lihat Produk →
+        </a>
+      </div>
+    </section>
+
+    <!-- BLOK 4: DARK FEATURE BANNER TENGAH -->
+    <section class="-mx-3.5 bg-[#262628] text-white px-6 py-8 flex items-center justify-between gap-4">
+      <div class="max-w-[62%]">
+        <h3 class="text-lg sm:text-xl font-extrabold leading-snug">
+          Turbo 5-Speed dengan layar persentase baterai.
+        </h3>
+        <p class="mt-1.5 text-xs text-neutral-400 leading-relaxed">
+          Detail kipas angin portable Vanya M8 berkecepatan tinggi, ringan 128g.
+        </p>
+      </div>
+      <div class="w-24 h-24 rounded-2xl bg-neutral-800 border border-white/10 flex flex-col items-center justify-center text-center p-2 shrink-0">
+        <span class="text-xl font-extrabold text-magenta">100%</span>
+        <span class="text-[10px] text-neutral-300 mt-0.5">LED Display</span>
+      </div>
+    </section>
+
+    <!-- BLOK 5: POSTER & SPESIFIKASI LENGKAP M8 -->
+    <section id="detail-m8" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-magenta to-[#990063] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest uppercase">kipas angin</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">High Turbo Fan Cooler</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-tight">M8 PORTABLE</h3>
+        <p class="text-xs opacity-90 mt-1">Made perfect your cool daily</p>
+        <div class="mt-4 pt-3 border-t border-white/20 flex justify-center items-baseline gap-1.5">
+          <span class="text-2xl font-extrabold">4300mAh</span>
+          <span class="text-xs">Long Durable Battery</span>
+        </div>
+      </div>
+
+      <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="m8-carousel-img" src="assets/produk-m8.png" onerror="this.src='https://images.unsplash.com/photo-1618941716939-553df3c6c278?auto=format&fit=crop&w=600&q=80'" alt="Detail M8" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('m8', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('m8', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="m8-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">Spesifikasi Vanya M8</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• 3300mAh long durable battery</li>
+          <li>• Light weights 128g</li>
+          <li>• Turbo 5 speed Maxx</li>
+          <li>• Battery percentage display</li>
+          <li>• Bonus: Gratis dompet dan gantungan kunci</li>
+        </ul>
+
+        <p class="mt-5 text-base font-extrabold text-neutral-900">Pilihan warna.</p>
+        <div class="mt-2.5 flex items-center gap-3">
+          <button onclick="pickColor('m8', 'Off-White', this)" class="w-8 h-8 rounded-full bg-stone-200 ring-2 ring-neutral-900 ring-offset-2"></button>
+          <button onclick="pickColor('m8', 'black', this)" class="w-8 h-8 rounded-full bg-magenta"></button>
+          <button onclick="pickColor('m8', 'tosca green', this)" class="w-8 h-8 rounded-full bg-neutral-900"></button>
+        </div>
+
+        <button onclick="openOrderModal('Vanya M8 Portable Fan', 'Pre-Order Sekarang')" class="mt-6 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Beli Sekarang
+        </button>
+      </div>
+    </section>
+
+    <!-- BLOK 6: POSTER & SPESIFIKASI LENGKAP SMARTWATCH EDGE 18 -->
+    <section id="detail-edge18" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-[#1A1625] to-[#0D0B12] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest text-magenta">Smartwatch</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold">Smartwatch Luxury Edition</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-wider text-purple-300">EDGE 18</h3>
+        <p class="text-xs text-neutral-300 mt-1">Vanya Edge 18 Dibuat mewah untuk anda</p>
+        <p class="mt-4 text-xs font-bold text-amber-300">Only available for offline inquiries</p>
+      </div>
+
+      <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="edge-carousel-img" src="assets/edge18.png" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'" alt="Smartwatch EDGE 18" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('edge', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('edge', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="edge-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">Spesifikasi EDGE 18</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• Longer battery 410mAh</li>
+          <li>• Edge display 300×300 Luxurious display</li>
+          <li>• Waterproof technologies IP67</li>
+          <li>• Sport mode (Try free easy-to-use sports mode)</li>
+          <li>• Featured GPT'S AI for assistance you</li>
+          <li>• GPS monitoring feature for tracks</li>
+        </ul>
+
+        <p class="mt-5 text-base font-extrabold text-neutral-900">Pilihan warna.</p>
+        <div class="mt-2.5 flex items-center gap-3">
+          <button onclick="pickColor('edge', 'pink', this)" class="w-8 h-8 rounded-full bg-rose-200 ring-2 ring-neutral-900 ring-offset-2"></button>
+          <button onclick="pickColor('edge', 'burgundy', this)" class="w-8 h-8 rounded-full bg-slate-300"></button>
+          <button onclick="pickColor('edge', 'Obsidian Black', this)" class="w-8 h-8 rounded-full bg-neutral-900"></button>
+        </div>
+
+        <p class="mt-4 text-xs text-neutral-500">
+          Inquiry start from special pricing, custom name card and gift.
+        </p>
+
+        <button onclick="openOrderModal('Smartwatch EDGE 18', 'Booked Now (Offline Inquiry)')" class="mt-4 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Booked now
+        </button>
+      </div>
+    </section>
+
+        <!-- BLOK 6: POSTER & SPESIFIKASI LENGKAP GULAKU -->
+    <section id="detail-m8" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-magenta to-[#990063] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest uppercase">daily needs</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">bahan masak pilihan</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-tight">Gulaku gula pasir 24pcs kemasan1 pack</h3>
+        <p class="text-xs opacity-90 mt-1">Pilihan terbaik untukmu yang ingin bahan untuk membuat minuman ataupun olahan kue</p>
+        <div class="mt-4 pt-3 border-t border-white/20 flex justify-center items-baseline gap-1.5">
+          <span class="text-2xl font-extrabold">kemasan isi 24pcs</span>
+          <span class="text-xs">lebih hemat dan pasti puas</span>
+        </div>
+      </div>
+
+            <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="m8-carousel-img" src="assets/gulaku.png" onerror="this.src='https://images.unsplash.com/photo-1618941716939-553df3c6c278?auto=format&fit=crop&w=600&q=80'" alt="Detail M8" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('m8', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('m8', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="m8-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">keterangan produk gulaku</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• kemasan pack isi 24</li>
+          <li>• terbuat dari gula premium</li>
+        </ul>
+
+                <button onclick="openOrderModal('Vanya M8 Portable Fan', 'Pre-Order Sekarang')" class="mt-6 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Beli Sekarang
+        </button>
+      </div>
+    </section>
+
+            <!-- BLOK 7: POSTER & SPESIFIKASI LENGKAP minyak goreng sania -->
+    <section id="detail-m8" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-magenta to-[#990063] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest uppercase">Daily needs</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">pilihan hemat</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-tight">Sania minyak goreng 2 liter isi 6 Pounchk</h3>
+        <p class="text-xs opacity-90 mt-1">minyak goreng premium yang mematangkan masakan dengan sempurna</p>
+        <div class="mt-4 pt-3 border-t border-white/20 flex justify-center items-baseline gap-1.5">
+          <span class="text-2xl font-extrabold">kemasan isi 6pcs</span>
+          <span class="text-xs">lebih hemat dan pasti puas</span>
+        </div>
+      </div>
+
+            <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="m8-carousel-img" src="assets/minyak goreng.jpg" onerror="this.src='https://images.unsplash.com/photo-1618941716939-553df3c6c278?auto=format&fit=crop&w=600&q=80'" alt="Detail M8" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('m8', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('m8', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="m8-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">keterangan produk minyak goreng Sania</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• kemasan pack isi 6</li>
+          <li>• terbuat dari minyak goreng berkualitas</li>
+        </ul>
+
+                <button onclick="openOrderModal('Minyak Goreng Sania', 'Pre-Order Sekarang')" class="mt-6 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Beli Sekarang
+        </button>
+      </div>
+    </section>
+
+                <!-- BLOK 8: POSTER & SPESIFIKASI LENGKAP kotak makan mbg -->
+    <section id="detail-m8" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-magenta to-[#990063] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest uppercase">Kitchen</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Solusi andalan sppg</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-tight">kotak makan mbg</h3>
+        <p class="text-xs opacity-90 mt-1">SPPG pasti butuh, kotak makan MBG tahan banting dan hancur, anti penyok dan tahan lama hingga 3 periode</p>
+        <div class="mt-4 pt-3 border-t border-white/20 flex justify-center items-baseline gap-1.5">
+          <span class="text-2xl font-extrabold">satuan aja ini</span>
+          <span class="text-xs">lebih tahan lama</span>
+        </div>
+      </div>
+
+            <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="m8-carousel-img" src="assets/kotak makan mbg.png" onerror="this.src='https://images.unsplash.com/photo-1618941716939-553df3c6c278?auto=format&fit=crop&w=600&q=80'" alt="Detail M8" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('m8', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('m8', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="m8-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">kotak makan mbg</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• satu papan</li>
+          <li>• terbuat dari stailes steel</li>
+          <li> tahan hingga 3 periode pokoknya ini tuh</li>
+        </ul>
+
+                <button onclick="openOrderModal('kotak makan mbg', 'Pre-Order Sekarang')" class="mt-6 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Beli Sekarang
+        </button>
+      </div>
+    </section>
+
+                    <!-- BLOK 9 POSTER & SPESIFIKASI LENGKAP Earphone D4 -->
+    <section id="detail-m8" class="bg-white rounded-3xl p-4 shadow-sm border border-neutral-200/70 space-y-5">
+      <div class="rounded-2xl bg-gradient-to-b from-magenta to-[#990063] text-white p-6 text-center">
+        <p class="text-xs font-extrabold tracking-widest uppercase">Electronic</p>
+        <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">pilihan anak muda yang stylish</span>
+        <h3 class="mt-2 text-3xl font-extrabold tracking-tight">Vanya earphone D4</h3>
+        <p class="text-xs opacity-90 mt-1">memiliki technology audio HIRES dengan kualitas suara yang jernih</p>
+        <div class="mt-4 pt-3 border-t border-white/20 flex justify-center items-baseline gap-1.5"
+          <span class="text-2xl font-extrabold">dengan kotak pods lebih easy kemanapun</span>
+          <span class="text-xs">bahan yang kuat dan tahan lama</span>
+        </div>
+      </div>
+
+            <div class="px-2">
+        <div class="relative rounded-2xl overflow-hidden bg-neutral-100">
+          <img id="m8-carousel-img" src="assets/earphone.png" onerror="this.src='https://images.unsplash.com/photo-1618941716939-553df3c6c278?auto=format&fit=crop&w=600&q=80'" alt="Detail M8" class="w-full h-56 object-contain p-2" />
+          <button onclick="slideProduct('m8', -1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">‹</button>
+          <button onclick="slideProduct('m8', 1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 text-white flex items-center justify-center">›</button>
+        </div>
+
+        <div id="m8-dots" class="flex justify-center gap-1.5 mt-3">
+          <span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+          <span class="w-2 h-2 rounded-full bg-neutral-300"></span>
+        </div>
+
+        <h4 class="mt-5 text-xl font-extrabold text-neutral-900">Earphone D3</h4>
+        <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm text-neutral-600">
+          <li>• dengan tempat penyimpanan</li>
+          <li>• HIRES technologies</li>
+          <li> kualitas terbaik dengan harga terjangkau</li>
+        </ul>
+
+                <button onclick="openOrderModal('Earphone D4', 'Pre-Order Sekarang')" class="mt-6 w-full py-3.5 rounded-full bg-neutral-900 hover:bg-magenta text-white text-sm font-bold transition">
+          Beli Sekarang
+        </button>
+      </div>
+    </section>
+
+    <!-- BLOK 7: FOOTER VERTIKAL MODEL ADVAN -->
+    <footer class="pt-6 pb-12 px-2 text-neutral-800 space-y-8">
+      <div>
+        <h4 class="font-extrabold text-base text-neutral-900">HM.NHNP (NCom)</h4>
+        <p class="mt-2 text-xs text-neutral-500 leading-relaxed">
+          Official Customer Service Center: NCom E-commerce Shopee, NHNP Office, SHINGHAO Home Made, &amp; Vanya Daily Productivity.
+
+
+        Office centre Ledeng street number 31, kebon kalapa distric, bogor city, indonesian </p>
+        <div class="mt-5">
+          <img src="assets/logo-footer.png" onerror="this.style.display='none'; document.getElementById('fallback-logo').style.display='inline-block';" alt="VANYA Care" class="h-8 object-contain" />
+          <span id="fallback-logo" class="text-2xl font-extrabold tracking-widest text-magenta">HM.Nient Health, daily Needs and Productivity <span class="text-sm font-bold text-neutral-900">Care</span></span>
+        </div>
+      </div>
+
+      <hr class="border-neutral-200" />
+
+      <div class="space-y-6 text-sm">
+        <div>
+          <h5 class="font-extrabold text-neutral-900 mb-2.5">Produk</h5>
+          <ul class="space-y-2 text-neutral-600 text-xs sm:text-sm">
+            <li><a href="#detail-m8" class="hover:text-magenta">Portable Fan M8</a></li>
+            <li><a href="#detail-edge18" class="hover:text-magenta">Smartwatch EDGE 18</a></li>
+            <li><a href="#selector-card" class="hover:text-magenta">SHINGHAO Home Made</a></li>
+            <li><a href="#selector-card" class="hover:text-magenta">Vanya Daily Productivity</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-extrabold text-neutral-900 mb-2.5">Layanan</h5>
+          <ul class="space-y-2 text-neutral-600 text-xs sm:text-sm">
+            <li><button onclick="openModal('support', 'Service Center')" class="hover:text-magenta">Service Center</button></li>
+            <li><button onclick="openModal('support', 'Official Store NCom')" class="hover:text-magenta">Official Store</button></li>
+            <li><button onclick="openModal('support', 'Klaim via Vancare')" class="hover:text-magenta">Klaim via Vancare</button></li>
+            <li><button onclick="openModal('support', 'Product Support')" class="hover:text-magenta">Product Support</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="font-extrabold text-neutral-900 mb-2.5">Belanja</h5>
+          <ul class="space-y-2 text-neutral-600 text-xs sm:text-sm">
+            <li><a href="#detail-m8" class="hover:text-magenta">Shop</a></li>
+            <li><button onclick="openModal('account')" class="hover:text-magenta">Login</button></li>
+            <li><button onclick="openModal('support', 'Pembatalan & Retur')" class="hover:text-magenta">Pembatalan &amp; Retur</button></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- DRAWER MENU SLIDE-OVER -->
+  <div id="nav-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleDrawer()" class="absolute inset-0 bg-black/60"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 bg-white p-6 shadow-2xl flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-neutral-100">
+          <span class="font-extrabold text-lg text-magenta">VANYA Care</span>
+          <button onclick="toggleDrawer()" class="p-1 text-neutral-500">✕</button>
+        </div>
+        <nav class="mt-6 flex flex-col space-y-4 font-semibold text-sm text-neutral-800">
+          <a href="#hero" onclick="toggleDrawer()">Beranda</a>
+          <a href="#selector-card" onclick="toggleDrawer()">Online Service &amp; Klaim</a>
+          <a href="#detail-m8" onclick="toggleDrawer()">Vanya M8 Portable Fan</a>
+          <a href="#detail-edge18" onclick="toggleDrawer()">Smartwatch EDGE 18</a>
+          <button onclick="toggleDrawer(); openModal('tracking')" class="text-left">Lacak Pesanan / Servis</button>
+        </nav>
+      </div>
+      <button onclick="toggleDrawer(); openOrderModal('Bantuan CS', 'Online Care')" class="w-full py-3 rounded-full bg-magenta text-white font-bold text-xs">
+        Hubungi VANYA Care
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL FORM WHATSAPP -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeModal()" class="absolute inset-0 bg-black/65"></div>
+    <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl z-10">
+      <button onclick="closeModal()" class="absolute right-5 top-5 text-neutral-400">✕</button>
+      <span id="modal-badge" class="inline-block px-3 py-0.5 text-[11px] font-bold rounded-full bg-magenta-light text-magenta mb-2">VANYA Care</span>
+      <h3 id="modal-title" class="text-lg font-extrabold text-neutral-900">Form Layanan</h3>
+      <p id="modal-desc" class="mt-1 text-xs text-neutral-500">Lengkapi data berikut untuk terhubung langsung ke WhatsApp resmi kami.</p>
+
+      <form onsubmit="submitForm(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1">Nama Lengkap</label>
+          <input type="text" id="input-name" required placeholder="Nama Anda" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-magenta" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1">No. WhatsApp / Email</label>
+          <input type="text" id="input-contact" required placeholder="Gatau lewat gmail kantor aja Nientmarketplacesid@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs focus:outline-none focus:border-magenta" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-neutral-700 mb-1">Detail Permintaan / Varian</label>
+          <input type="text" id="input-detail" required class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-xs bg-neutral-50" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-full bg-magenta hover:bg-magenta-dark text-white font-bold text-xs transition">
+          Lanjutkan ke WhatsApp →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
