@@ -1,12 +1,13 @@
 {
   "meta": {
     "title": "VANYA Care – Official Customer Service & Store",
-    "description": "Portal layanan pelanggan, pemesanan produk Vanya M8 dan katalog pilihan, serta direktori toko resmi Shopee NCom, NHNP Office, dan SHINGHAO Home Made."
+    "description": "Portal layanan pelanggan, katalog produk Vanya M8 dan koleksi pilihan, produk terverifikasi di Shopee, serta direktori toko resmi NCom."
   },
   "nav": {
     "brand": "VANYA Care",
     "services": "Layanan",
     "products": "Produk",
+    "shopee": "Shopee",
     "stores": "Toko Resmi",
     "contact": "Hubungi CS",
     "openMenu": "Buka menu navigasi",
@@ -39,32 +40,68 @@
   },
   "products": {
     "heading": "Katalog Produk",
-    "subheading": "Seluruh produk resmi dengan gambar teroptimasi WebP agar ringan dan cepat di perangkat mobile.",
+    "subheading": "Koleksi produk pilihan dengan informasi pemesanan langsung melalui tim resmi kami.",
     "m8": {
       "name": "Vanya M8",
       "badge": "Unggulan",
       "priceLabel": "Hubungi untuk harga terbaru",
-      "summary": "Seri Vanya M8 dirancang untuk penggunaan harian yang praktis dengan tampilan modern.",
+      "summary": "Seri kipas portabel Vanya M8 untuk penggunaan harian yang praktis dengan tampilan modern.",
       "specsTitle": "Ringkasan Spesifikasi Vanya M8",
       "spec1Label": "Seri",
       "spec1Val": "Vanya M8 Series",
       "spec2Label": "Pilihan Warna",
-      "spec2Val": "Hitam, Putih",
+      "spec2Val": "Tampak 3 warna pada foto (krem, hitam, putih) — konfirmasi SKU via CS",
       "spec3Label": "Garansi",
       "spec3Val": "Dukungan resmi melalui toko partner",
-      "colorLabel": "Pilih Warna",
+      "colorLabel": "Warna di foto",
       "colorBlack": "Hitam",
       "colorWhite": "Putih",
+      "colorCream": "Krem",
+      "colorNote": "Konfirmasi ketersediaan SKU warna bersama CS sebelum memesan.",
       "orderCta": "Pesan via WhatsApp",
       "detailCta": "Lihat Detail",
       "imgAlt": "Foto produk Vanya M8"
     },
     "items": {
-      "earphone": { "name": "Earphone", "desc": "Aksesori audio harian yang ringkas dan nyaman dibawa.", "imgAlt": "Foto produk Earphone" },
-      "lunchbox": { "name": "Kotak Makan MBG", "desc": "Wadah bekal praktis untuk aktivitas kerja dan sekolah.", "imgAlt": "Foto produk Kotak Makan MBG" },
-      "oil": { "name": "Minyak Goreng", "desc": "Kebutuhan pokok dapur pilihan untuk rumah tangga.", "imgAlt": "Foto produk Minyak Goreng" },
-      "mypocket": { "name": "My Pocket", "desc": "Organizer ringkas untuk menyimpan kebutuhan harian.", "imgAlt": "Foto produk My Pocket" },
-      "pouch": { "name": "Pouch Bag", "desc": "Tas pouch minimalis untuk aksesori dan perlengkapan kecil.", "imgAlt": "Foto produk Pouch Bag" }
+      "earphone": {
+        "name": "Earphone",
+        "desc": "Aksesori audio harian yang ringkas dan nyaman dibawa.",
+        "imgAlt": "Foto produk Earphone"
+      },
+      "lunchbox": {
+        "name": "Kotak Makan MBG",
+        "desc": "Wadah bekal praktis untuk aktivitas kerja dan sekolah.",
+        "imgAlt": "Foto produk Kotak Makan MBG"
+      },
+      "oil": {
+        "name": "Minyak Goreng",
+        "desc": "Kebutuhan pokok dapur pilihan untuk rumah tangga.",
+        "imgAlt": "Foto produk Minyak Goreng"
+      },
+      "mypocket": {
+        "name": "My Pocket Neo Powerbank 20.000 mAh",
+        "desc": "Powerbank berkapasitas 20.000 mAh yang praktis untuk kebutuhan daya harian.",
+        "channelNote": "Pada gambar tertulis khusus pembelian offline — konfirmasi ketersediaan melalui CS.",
+        "cta": "Tanya Harga & Stok via CS",
+        "imgAlt": "Foto produk My Pocket Neo Powerbank 20.000 mAh"
+      },
+      "pouch": {
+        "name": "Pouch Bag",
+        "desc": "Tas pouch minimalis untuk aksesori dan perlengkapan kecil.",
+        "imgAlt": "Foto produk Pouch Bag"
+      }
+    },
+    "shopee": {
+      "heading": "Produk Terverifikasi di Shopee",
+      "subheading": "Etalase terverifikasi dari toko resmi Shopee kami — periksa harga, promo, dan stok terbaru langsung di halaman produk.",
+      "verifiedLabel": "Terverifikasi",
+      "priceFallback": "Cek harga & stok di Shopee",
+      "visitItemCta": "Lihat di Shopee",
+      "visitShopCta": "Buka Toko Shopee",
+      "disclaimer": "Harga, promo, rating, dan ketersediaan stok dapat berubah sewaktu-waktu di Shopee.",
+      "itemIdLabel": "ID Produk",
+      "lastVerifiedLabel": "Indeks diverifikasi",
+      "metaSummary": "{count} listing terindeks · Toko ID {shopId} · Diverifikasi {date}"
     },
     "prevSlide": "Slide sebelumnya",
     "nextSlide": "Slide berikutnya",
@@ -73,7 +110,7 @@
   },
   "stores": {
     "heading": "Jaringan Toko Resmi",
-    "subheading": "Belanja langsung melalui mitra toko Shopee resmi kami.",
+    "subheading": "Belanja langsung melalui mitra toko resmi kami.",
     "ncomName": "Shopee NCom",
     "ncomDesc": "Toko resmi utama untuk koleksi produk lengkap dan konsultasi langsung.",
     "nhnpName": "NHNP Office",
@@ -81,11 +118,10 @@
     "shinghaoName": "SHINGHAO Home Made",
     "shinghaoDesc": "Mitra resmi dengan layanan ramah dan konfirmasi pesanan cepat.",
     "visitCta": "Kunjungi Toko",
-    "unavailable": "Tautan toko belum dikonfigurasi"
+    "pending": "Tautan toko sedang disiapkan"
   },
   "modal": {
     "orderTitle": "Formulir Pemesanan WhatsApp",
-    "infoTitle": "Informasi Layanan & Produk",
     "nameLabel": "Nama Lengkap",
     "namePlaceholder": "Masukkan nama Anda",
     "productLabel": "Produk Pilihan",
@@ -93,14 +129,14 @@
     "notePlaceholder": "Contoh: warna, jumlah unit, atau pertanyaan lain",
     "submitCta": "Lanjut ke WhatsApp",
     "closeCta": "Tutup",
-    "configMissingWarning": "Nomor WhatsApp belum dikonfigurasi di environment variable (WHATSAPP_NUMBER). Silakan isi file .env atau pengaturan Vercel lalu build ulang.",
+    "configMissingWarning": "Pemesanan WhatsApp belum aktif. Hubungi admin toko untuk konfigurasi nomor CS.",
     "waGreeting": "Halo VANYA Care, saya {name} ingin menanyakan atau memesan {product}. Catatan: {note}",
     "waDefaultNote": "Tidak ada catatan tambahan."
   },
   "errors": {
     "nameRequired": "Nama wajib diisi sebelum melanjutkan.",
     "nameTooShort": "Nama minimal terdiri dari 2 karakter.",
-    "invalidWhatsappConfig": "Konfigurasi nomor WhatsApp tidak valid. Pesanan belum dapat dibuka.",
+    "invalidWhatsappConfig": "Pemesanan WhatsApp belum aktif saat ini.",
     "popupBlocked": "Jendela WhatsApp diblokir oleh browser. Izinkan pop-up untuk situs ini lalu coba lagi."
   },
   "footer": {
@@ -112,6 +148,9 @@
     "skipToContent": "Lewati ke konten utama",
     "mainNav": "Navigasi utama",
     "productCarouselM8": "Galeri gambar produk Vanya M8",
-    "decorativeImg": "Gambar dekoratif"
+    "localeSwitched": "Bahasa diubah ke Bahasa Indonesia",
+    "slideChanged": "Slide {index} dari {total}: {product}",
+    "tabChanged": "Menampilkan layanan: {label}",
+    "shopeeCatalog": "Daftar produk terverifikasi dari toko Shopee resmi"
   }
 }

@@ -1,3 +1,9 @@
+#!/usr/bin/env node
+/**
+ * Builds public/js/config.js from an explicit allowlist of environment variables.
+ * Reads .env (if present) without overwriting variables already set in process.env.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,74 +12,94 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const ENV_PATH = path.join(ROOT_DIR, '.env');
-const OUTPUT_PATH = path.join(ROOT_DIR, 'config.js');
+const OUTPUT_PATH = path.join(ROOT_DIR, 'public', 'js', 'config.js');
 
-const PLACEHOLDER_WA = '6281234567890';
-const WA_RE = /^[1-9]\d{6,14}$/;
-const SUPPORTED_LOCALES = new Set(['id-ID', 'en-US']);
+const ALLOWED_KEYS = Object.freeze([
+  'WHATSAPP_NUMBER',
+  'DEFAULT_LOCALE',
+  'DEPLOYMENT_ENV',
+  'STORE_SHOPEE_NCOM_URL',
+  'STORE_SHOPEE_NHNP_URL',
+  'STORE_SHOPEE_SHINGHAO_URL',
+]);
 
-function loadDotEnv(filePath) {
-  if (!fs.existsSync(filePath)) return;
-  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+const ALLOWED_KEY_SET = new Set(ALLOWED_KEYS);
+const ALLOWED_LOCALES = new Set(['id-ID', 'en-US']);
+const WA_PLACEHOLDER = '6281234567890';
+const WA_NUMBER_PATTERN = /^[1-9]\d{6,14}$/;
+
+function loadDotEnvAllowlisted(envFilePath) {
+  if (!fs.existsSync(envFilePath)) return;
+
+  const lines = fs.readFileSync(envFilePath, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
-    const eqIndex = line.indexOf('=');
+
+    const cleaned = line.startsWith('export ') ? line.slice(7).trim() : line;
+    const eqIndex = cleaned.indexOf('=');
     if (eqIndex <= 0) continue;
-    const key = line.slice(0, eqIndex).trim();
-    let value = line.slice(eqIndex + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
+
+    const key = cleaned.slice(0, eqIndex).trim();
+    if (!ALLOWED_KEY_SET.has(key)) continue;
+    if (Object.prototype.hasOwnProperty.call(process.env, key)) continue;
+
+    let value = cleaned.slice(eqIndex + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"') && value.length >= 2) ||
+        (value.startsWith("'") && value.endsWith("'") && value.length >= 2)) {
       value = value.slice(1, -1);
+    } else {
+      const commentIndex = value.indexOf(' #');
+      if (commentIndex !== -1) value = value.slice(0, commentIndex).trim();
     }
-    if (!(key in process.env)) {
-      process.env[key] = value;
-    }
+    process.env[key] = value;
   }
 }
 
-function validateHttpsUrl(raw, keyName) {
-  const val = (raw || '').trim();
-  if (!val) return '';
+function validateWhatsAppNumber(raw) {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (!value) {
+    console.warn('[build-config] WHATSAPP_NUMBER belum diisi. Pemesanan WhatsApp dinonaktifkan.');
+    return '';
+  }
+  if (value === WA_PLACEHOLDER || !WA_NUMBER_PATTERN.test(value)) {
+    console.warn('[build-config] WHATSAPP_NUMBER tidak valid atau masih placeholder. Gunakan format E.164 tanpa +.');
+    return '';
+  }
+  return value;
+}
+
+function validateLocale(raw) {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (ALLOWED_LOCALES.has(value)) return value;
+  if (value) {
+    console.warn(`[build-config] DEFAULT_LOCALE "${value}" tidak didukung; fallback ke "id-ID".`);
+  }
+  return 'id-ID';
+}
+
+function validateHttpsUrl(raw, envKey) {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (!value) return '';
   try {
-    const parsed = new URL(val);
+    const parsed = new URL(value);
     if (parsed.protocol !== 'https:') {
-      console.warn(`[build-config] ${keyName} diabaikan karena harus diawali https://`);
+      console.warn(`[build-config] ${envKey} diabaikan karena wajib diawali https://.`);
       return '';
     }
     return parsed.href;
   } catch {
-    console.warn(`[build-config] ${keyName} diabaikan karena format URL tidak valid.`);
+    console.warn(`[build-config] ${envKey} diabaikan karena format URL tidak valid.`);
     return '';
   }
 }
 
-loadDotEnv(ENV_PATH);
-
-const rawWa = (process.env.WHATSAPP_NUMBER || '').trim();
-let whatsappNumber = '';
-if (!rawWa) {
-  console.warn('[build-config] WHATSAPP_NUMBER belum diisi. Tombol pesan WA akan dinonaktifkan (fail-safe).');
-} else if (rawWa === PLACEHOLDER_WA || !WA_RE.test(rawWa)) {
-  console.warn('[build-config] WHATSAPP_NUMBER tidak valid atau masih placeholder. Gunakan format E.164 tanpa tanda +.');
-} else {
-  whatsappNumber = rawWa;
-}
-
-const rawLocale = (process.env.DEFAULT_LOCALE || 'id-ID').trim();
-const defaultLocale = SUPPORTED_LOCALES.has(rawLocale) ? rawLocale : 'id-ID';
-if (!SUPPORTED_LOCALES.has(rawLocale)) {
-  console.warn(`[build-config] DEFAULT_LOCALE "${rawLocale}" tidak didukung; fallback ke "id-ID".`);
-}
-
-const deploymentEnv = (process.env.DEPLOYMENT_ENV || 'production').trim() || 'production';
+loadDotEnvAllowlisted(ENV_PATH);
 
 const config = {
-  whatsappNumber,
-  defaultLocale,
-  deploymentEnv,
+  whatsappNumber: validateWhatsAppNumber(process.env.WHATSAPP_NUMBER),
+  defaultLocale: validateLocale(process.env.DEFAULT_LOCALE),
+  deploymentEnv: (process.env.DEPLOYMENT_ENV || 'production').trim() || 'production',
   storeLinks: {
     ncom: validateHttpsUrl(process.env.STORE_SHOPEE_NCOM_URL, 'STORE_SHOPEE_NCOM_URL'),
     nhnp: validateHttpsUrl(process.env.STORE_SHOPEE_NHNP_URL, 'STORE_SHOPEE_NHNP_URL'),
@@ -81,8 +107,18 @@ const config = {
   },
 };
 
-const banner = '// GENERATED FILE — DO NOT EDIT OR COMMIT.\n// Dibuat oleh scripts/build-config.mjs dari Environment Variables (Twelve-Factor Factor III).\n';
-const content = `${banner}window.__VANYA_CONFIG__ = Object.freeze(${JSON.stringify(config, null, 2)});\n`;
+const output = [
+  '// GENERATED FILE — DO NOT EDIT OR COMMIT.',
+  '// Dibuat oleh scripts/build-config.mjs dari explicit allowlist Environment Variables.',
+  `const _rawConfig = ${JSON.stringify(config, null, 2)};`,
+  '',
+  'export const CONFIG = Object.freeze({',
+  '  ..._rawConfig,',
+  '  storeLinks: Object.freeze(_rawConfig.storeLinks),',
+  '});',
+  '',
+].join('\n');
 
-fs.writeFileSync(OUTPUT_PATH, content, 'utf8');
-console.log(`[build-config] config.js berhasil dibuat (env=${deploymentEnv}, locale=${defaultLocale}, waConfigured=${Boolean(whatsappNumber)}).`);
+fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
+fs.writeFileSync(OUTPUT_PATH, output, 'utf8');
+console.log(`[build-config] public/js/config.js berhasil dibuat (env=${config.deploymentEnv}, locale=${config.defaultLocale}, waConfigured=${Boolean(config.whatsappNumber)}).`);

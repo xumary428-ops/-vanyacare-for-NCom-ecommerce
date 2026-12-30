@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "title": "VANYA Care – Official Customer Service & Store",
+    "description": "Customer service portal, Vanya M8 and curated product catalog, verified Shopee listings, and official NCom partner stores."
+  },
+  "nav": {
+    "brand": "VANYA Care",
+    "services": "Services",
+    "products": "Products",
+    "shopee": "Shopee",
+    "stores": "Official Stores",
+    "contact": "Contact CS",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "switchLanguage": "Switch language"
+  },
+  "hero": {
+    "eyebrow": "Official VANYA Care Service for NCom",
+    "title": "Official Customer Service & Catalog",
+    "subtitle": "Get support for Shopee orders, warranty guidance, and direct ordering assistance for Vanya M8 and curated essentials through our official team.",
+    "ctaPrimary": "Browse Products",
+    "ctaSecondary": "Ask CS",
+    "imageAlt": "Official VANYA Care customer service banner"
+  },
+  "services": {
+    "heading": "Our Services",
+    "subheading": "End-to-end assistance from product questions to after-sales care.",
+    "tabSupport": "CS Support",
+    "tabPreorder": "Pre-Order",
+    "tabWarranty": "Warranty",
+    "supportDesc": "The VANYA Care team is ready to assist with orders from Shopee NCom, NHNP Office, and SHINGHAO Home Made.",
+    "preorderDesc": "Reserve selected items early with clear stock confirmation and direct shipping updates.",
+    "warrantyDesc": "Official warranty claim guidance, unit checks, and everyday care tips.",
+    "supportItems": {
+      "item1": "Fast responses through our official WhatsApp channel",
+      "item2": "Help choosing models and color options",
+      "item3": "Latest stock availability updates",
+      "item4": "Warranty claim and after-sales guidance"
+    }
+  },
+  "products": {
+    "heading": "Product Catalog",
+    "subheading": "Curated product collection with direct ordering support from our official team.",
+    "m8": {
+      "name": "Vanya M8",
+      "badge": "Featured",
+      "priceLabel": "Contact us for the latest price",
+      "summary": "The Vanya M8 portable fan series designed for practical everyday use with a modern look.",
+      "specsTitle": "Vanya M8 Specifications",
+      "spec1Label": "Series",
+      "spec1Val": "Vanya M8 Series",
+      "spec2Label": "Color Options",
+      "spec2Val": "3 colors shown in photo (cream, black, white) — confirm SKU with CS",
+      "spec3Label": "Warranty",
+      "spec3Val": "Official support via partner stores",
+      "colorLabel": "Colors in photo",
+      "colorBlack": "Black",
+      "colorWhite": "White",
+      "colorCream": "Cream",
+      "colorNote": "Please confirm SKU color availability with CS before ordering.",
+      "orderCta": "Order via WhatsApp",
+      "detailCta": "View Details",
+      "imgAlt": "Vanya M8 product photo"
+    },
+    "items": {
+      "earphone": {
+        "name": "Earphone",
+        "desc": "Compact, comfortable everyday audio accessory.",
+        "imgAlt": "Earphone product photo"
+      },
+      "lunchbox": {
+        "name": "MBG Lunch Box",
+        "desc": "Practical meal container for work and school.",
+        "imgAlt": "MBG Lunch Box product photo"
+      },
+      "oil": {
+        "name": "Cooking Oil",
+        "desc": "Selected household kitchen essential.",
+        "imgAlt": "Cooking Oil product photo"
+      },
+      "mypocket": {
+        "name": "My Pocket Neo Powerbank 20,000 mAh",
+        "desc": "A practical 20,000 mAh power bank built for everyday charging needs.",
+        "channelNote": "Product image notes offline purchase only — please confirm availability with CS.",
+        "cta": "Ask Price & Stock via CS",
+        "imgAlt": "My Pocket Neo Powerbank 20,000 mAh product photo"
+      },
+      "pouch": {
+        "name": "Pouch Bag",
+        "desc": "Minimalist pouch for accessories and small essentials.",
+        "imgAlt": "Pouch Bag product photo"
+      }
+    },
+    "shopee": {
+      "heading": "Verified Products on Shopee",
+      "subheading": "Verified listings from our official Shopee store — check the latest price, promotions, and stock directly on each product page.",
+      "verifiedLabel": "Verified",
+      "priceFallback": "Check price & stock on Shopee",
+      "visitItemCta": "View on Shopee",
+      "visitShopCta": "Open Shopee Store",
+      "disclaimer": "Prices, promotions, ratings, and stock availability may change at any time on Shopee.",
+      "itemIdLabel": "Product ID",
+      "lastVerifiedLabel": "Index verified",
+      "metaSummary": "{count} indexed listings · Shop ID {shopId} · Verified {date}"
+    },
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "slideDot": "Show slide {index}",
+    "emptyGallery": "Image gallery is not yet available for this product."
+  },
+  "stores": {
+    "heading": "Official Store Network",
+    "subheading": "Shop directly through our official partner stores.",
+    "ncomName": "Shopee NCom",
+    "ncomDesc": "Primary official store for the full product range and direct consultation.",
+    "nhnpName": "NHNP Office",
+    "nhnpDesc": "Official partner store for orders and stock inquiries.",
+    "shinghaoName": "SHINGHAO Home Made",
+    "shinghaoDesc": "Official partner store offering friendly service and fast order confirmation.",
+    "visitCta": "Visit Store",
+    "pending": "Store link coming soon"
+  },
+  "modal": {
+    "orderTitle": "WhatsApp Order Form",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your name",
+    "productLabel": "Selected Product",
+    "noteLabel": "Additional Notes (Optional)",
+    "notePlaceholder": "Example: color, quantity, or other questions",
+    "submitCta": "Continue to WhatsApp",
+    "closeCta": "Close",
+    "configMissingWarning": "WhatsApp ordering is not active yet. Please contact the store admin to configure the CS number.",
+    "waGreeting": "Hello VANYA Care, I am {name} and would like to ask about or order {product}. Note: {note}",
+    "waDefaultNote": "No additional notes."
+  },
+  "errors": {
+    "nameRequired": "Please enter your name before continuing.",
+    "nameTooShort": "Name must be at least 2 characters.",
+    "invalidWhatsappConfig": "WhatsApp ordering is currently unavailable.",
+    "popupBlocked": "The WhatsApp window was blocked by your browser. Allow pop-ups for this site and try again."
+  },
+  "footer": {
+    "tagline": "Official customer service and product catalog for VANYA Care by NCom.",
+    "rights": "© 2026 VANYA Care for NCom. All rights reserved.",
+    "supportNote": "Stock availability, prices, and warranty terms follow each official store's latest policy."
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content",
+    "mainNav": "Main navigation",
+    "productCarouselM8": "Vanya M8 product image gallery",
+    "localeSwitched": "Language switched to English",
+    "slideChanged": "Slide {index} of {total}: {product}",
+    "tabChanged": "Showing service: {label}",
+    "shopeeCatalog": "Verified product listings from official Shopee store"
+  }
+}

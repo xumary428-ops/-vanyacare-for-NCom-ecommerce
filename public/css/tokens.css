@@ -1,0 +1,45 @@
+/* Design tokens & WCAG 2.2 AA verified color system (v1.2.1) */
+:root {
+  --color-primary: #C2006A; /* 6.00:1 on #FFFFFF — NEVER place directly on #141414 / #171717 */
+  --color-primary-hover: #A30059; /* 7.77:1 on #FFFFFF */
+  --color-primary-tint: rgba(194, 0, 106, 0.08);
+  --color-primary-tint-strong: rgba(194, 0, 106, 0.1);
+  --color-accent: #E6007E;
+
+  --color-bg: #F6F6F6;
+  --color-surface: #FFFFFF;
+  --color-ink: #171717; /* 17.93:1 on #FFFFFF */
+  --color-muted: #525252; /* 7.81:1 on #FFFFFF, 7.23:1 on #F6F6F6 */
+  --color-border: #E5E5E5;
+  --color-border-strong: #8A8A8A; /* 3.45:1 on #FFFFFF, 3.19:1 on #F6F6F6 (SC 1.4.11) */
+
+  --color-dark: #141414;
+  --color-dark-surface: rgba(255, 255, 255, 0.08);
+  --color-dark-border: rgba(255, 255, 255, 0.22);
+  --color-dark-eyebrow: #FF8AC6; /* 8.51:1 on #141414 */
+  --color-dark-muted: #D4D4D4; /* 12.43:1 on #141414 */
+  --color-dark-focus: #FFFFFF; /* 18.42:1 on #141414 */
+
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #F59E0B;
+  --color-warning-ink: #78350F; /* 8.75:1 on #FFFBEB */
+
+  --color-status-bg: #F6F6F6;
+  --color-status-border: #8A8A8A;
+  --color-status-ink: #525252;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 6px 20px rgba(23, 23, 23, 0.08);
+
+  --touch-target-min: 2.75rem; /* 44px */
+  --sticky-header-height: 4.25rem;
+  --scroll-padding-top: 5rem; /* SC 2.4.11 Focus Not Obscured */
+  --container-max: 1280px;
+}

@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.1] - 2026-12-30
+
+### Changed
+- Restrukturisasi folder ke standar produksi `public/` (`outputDirectory: "public"` di `vercel.json`) dengan CSS Cascade Layers (`@layer tokens, base, layout, components, utilities`) dan native ES Modules tanpa bundler.
+- Memperbaiki dua warning build Vercel: menyematkan `"engines": { "node": "22.x", "pnpm": ">=12.16.1" }` serta menyelaraskan `"packageManager": "pnpm@12.16.1"` dan `"devEngines.packageManager.version": ">=12.16.1"`.
+- Memindahkan badge `Unggulan` Vanya M8 ke area metadata di atas judul agar tidak menutupi teks pada gambar produk.
+- Memperbarui salinan `My Pocket Neo Powerbank 20.000 mAh` (catatan khusus pembelian offline) dan observasi warna `Vanya M8` (krem, hitam, putih) dengan jujur, serta menghapus istilah teknis developer dari UI pelanggan.
+- Mengganti tombol toko yang dinonaktifkan (`NHNP Office`, `SHINGHAO Home Made`) menjadi pil status non-interaktif yang jujur.
+
+### Added
+- Integrasi 6 listing terindeks resmi dari toko Shopee ID `1276562335` (`https://id.shp.ee/8QNxEkfy`) tanpa harga, rating, atau jumlah terjual rekaan (`null`).
+- Menambahkan header `Content-Security-Policy` dan `Cache-Control` per path pada `vercel.json`.
+- Menambahkan dokumentasi `docs/07-sinkronisasi-produk-shopee.md`.
+
+### Security
+- Memastikan seluruh renderer DOM bebas `innerHTML`/`outerHTML`/`insertAdjacentHTML` dan hanya menggunakan `textContent` serta validasi `https://`.
+
 Semua perubahan penting pada **`-vanyacare-for-NCom-ecommerce`** dicatat di file ini mengikuti format [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [1.2.0] - 2026-12-30

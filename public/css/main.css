@@ -1,0 +1,8 @@
+/* VanyaCare for NCom E-Commerce v1.2.1 — CSS Cascade Layers Entrypoint */
+@layer tokens, base, layout, components, utilities;
+
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(base);
+@import url('./layout.css') layer(layout);
+@import url('./components.css') layer(components);
+@import url('./utilities.css') layer(utilities);

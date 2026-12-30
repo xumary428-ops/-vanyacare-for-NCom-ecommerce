@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id-ID">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#C2006A" />
+  <meta name="description" content="Portal layanan pelanggan, katalog produk Vanya M8 dan koleksi pilihan, produk terverifikasi di Shopee, serta direktori toko resmi NCom." />
+  <title>VANYA Care – Official Customer Service &amp; Store</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" />
+  <link rel="preload" as="image" href="./assets/images/bumi-bg.webp" />
+  <link rel="stylesheet" href="./css/main.css" />
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">Lewati ke konten utama</a>
+  <div id="live-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="ui-layer">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-brand" href="#top" id="top">
+          <img class="site-brand__logo" src="./assets/images/logo-care.webp" alt="VANYA Care" width="800" height="304" />
+          <span data-i18n="nav.brand">VANYA Care</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigasi utama" data-i18n-aria-label="a11y.mainNav">
+          <a class="site-nav__link" href="#services" data-i18n="nav.services">Layanan</a>
+          <a class="site-nav__link" href="#products" data-i18n="nav.products">Produk</a>
+          <a class="site-nav__link" href="#shopee-products" data-i18n="nav.shopee">Shopee</a>
+          <a class="site-nav__link" href="#stores" data-i18n="nav.stores">Toko Resmi</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="lang-switcher" role="group" aria-label="Ganti bahasa" data-i18n-aria-label="nav.switchLanguage">
+            <button type="button" class="lang-switcher__btn" data-action="switch-locale" data-locale="id-ID" aria-pressed="true">ID</button>
+            <button type="button" class="lang-switcher__btn" data-action="switch-locale" data-locale="en-US" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="btn-primary header-cta" data-action="open-order-modal" data-i18n="nav.contact">Hubungi CS</button>
+          <button type="button" class="menu-toggle" data-action="open-menu" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Buka menu navigasi" data-i18n-aria-label="nav.openMenu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <aside id="mobile-drawer" class="mobile-drawer" hidden aria-hidden="true" aria-label="Navigasi utama" data-i18n-aria-label="a11y.mainNav">
+      <div class="mobile-drawer__header">
+        <strong data-i18n="nav.brand">VANYA Care</strong>
+        <button type="button" class="dialog__close" data-action="close-menu" aria-label="Tutup menu navigasi" data-i18n-aria-label="nav.closeMenu">×</button>
+      </div>
+      <nav class="mobile-drawer__nav">
+        <a class="mobile-drawer__link" href="#services" data-i18n="nav.services">Layanan</a>
+        <a class="mobile-drawer__link" href="#products" data-i18n="nav.products">Produk</a>
+        <a class="mobile-drawer__link" href="#shopee-products" data-i18n="nav.shopee">Shopee</a>
+        <a class="mobile-drawer__link" href="#stores" data-i18n="nav.stores">Toko Resmi</a>
+        <button type="button" class="btn-primary mt-auto" data-action="open-order-modal" data-i18n="nav.contact">Hubungi CS</button>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero__grid">
+          <div>
+            <p class="hero__badge" data-i18n="hero.eyebrow">Layanan Resmi VANYA Care untuk NCom</p>
+            <h1 id="hero-heading" class="hero__title" data-i18n="hero.title">Layanan Pelanggan &amp; Katalog Resmi</h1>
+            <p class="hero__description" data-i18n="hero.subtitle">Dapatkan bantuan pesanan Shopee, informasi garansi, serta pemesanan produk Vanya M8 dan koleksi pilihan langsung melalui tim resmi kami.</p>
+            <div class="hero__actions">
+              <a class="btn-primary" href="#products" data-i18n="hero.ctaPrimary">Lihat Produk</a>
+              <button type="button" class="btn-secondary" data-action="open-order-modal" data-i18n="hero.ctaSecondary">Konsultasi CS</button>
+            </div>
+          </div>
+          <div class="hero__media">
+            <img src="./assets/images/bumi-bg.webp" alt="Banner layanan pelanggan resmi VANYA Care" data-i18n-alt="hero.imageAlt" width="768" height="1024" loading="eager" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="section" aria-labelledby="services-heading">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="services-heading" class="section-title" data-i18n="services.heading">Layanan Kami</h2>
+            <p class="section-subtitle" data-i18n="services.subheading">Pendampingan lengkap dari pertanyaan produk hingga dukungan purna jual.</p>
+          </header>
+
+          <div class="service-tabs" role="tablist" aria-labelledby="services-heading">
+            <button type="button" id="tab-support" class="service-tab is-active" role="tab" aria-selected="true" aria-controls="panel-support" tabindex="0" data-i18n="services.tabSupport">Dukungan CS</button>
+            <button type="button" id="tab-preorder" class="service-tab" role="tab" aria-selected="false" aria-controls="panel-preorder" tabindex="-1" data-i18n="services.tabPreorder">Pre-Order</button>
+            <button type="button" id="tab-warranty" class="service-tab" role="tab" aria-selected="false" aria-controls="panel-warranty" tabindex="-1" data-i18n="services.tabWarranty">Garansi</button>
+          </div>
+
+          <div id="panel-support" class="service-panel" role="tabpanel" aria-labelledby="tab-support">
+            <p data-i18n="services.supportDesc">Tim VANYA Care siap membantu pertanyaan seputar pesanan di Shopee NCom, NHNP Office, dan SHINGHAO Home Made.</p>
+            <ul class="service-list">
+              <li data-i18n="services.supportItems.item1">Respon cepat melalui kanal WhatsApp resmi</li>
+              <li data-i18n="services.supportItems.item2">Bantuan pemilihan model dan varian warna</li>
+              <li data-i18n="services.supportItems.item3">Informasi ketersediaan stok terkini</li>
+              <li data-i18n="services.supportItems.item4">Panduan klaim garansi dan purna jual</li>
+            </ul>
+          </div>
+
+          <div id="panel-preorder" class="service-panel" role="tabpanel" aria-labelledby="tab-preorder" hidden>
+            <p data-i18n="services.preorderDesc">Pesan produk pilihan lebih awal dengan konfirmasi stok yang jelas dan pembaruan pengiriman langsung.</p>
+          </div>
+
+          <div id="panel-warranty" class="service-panel" role="tabpanel" aria-labelledby="tab-warranty" hidden>
+            <p data-i18n="services.warrantyDesc">Panduan klaim garansi resmi, pengecekan unit, dan perawatan agar perangkat tetap optimal.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="products" class="section" aria-labelledby="products-heading">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="products-heading" class="section-title" data-i18n="products.heading">Katalog Produk</h2>
+            <p class="section-subtitle" data-i18n="products.subheading">Koleksi produk pilihan dengan informasi pemesanan langsung melalui tim resmi kami.</p>
+          </header>
+
+          <div id="local-product-grid" class="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="m8-spec-heading">
+        <div class="container">
+          <div id="detail-m8-spec" class="feature-banner-dark">
+            <div class="feature-banner-dark__grid">
+              <div>
+                <p class="feature-banner-dark__eyebrow" data-i18n="products.m8.badge">Unggulan</p>
+                <h2 id="m8-spec-heading" class="feature-banner-dark__title" data-i18n="products.m8.specsTitle">Ringkasan Spesifikasi Vanya M8</h2>
+                <div class="spec-grid">
+                  <div class="spec-card">
+                    <span class="spec-card__label" data-i18n="products.m8.spec1Label">Seri</span>
+                    <span class="spec-card__value" data-i18n="products.m8.spec1Val">Vanya M8 Series</span>
+                  </div>
+                  <div class="spec-card">
+                    <span class="spec-card__label" data-i18n="products.m8.spec2Label">Pilihan Warna</span>
+                    <span class="spec-card__value" data-i18n="products.m8.spec2Val">Tampak 3 warna pada foto (krem, hitam, putih) — konfirmasi SKU via CS</span>
+                  </div>
+                  <div class="spec-card">
+                    <span class="spec-card__label" data-i18n="products.m8.spec3Label">Garansi</span>
+                    <span class="spec-card__value" data-i18n="products.m8.spec3Val">Dukungan resmi melalui toko partner</span>
+                  </div>
+                </div>
+                <div class="feature-banner-dark__actions">
+                  <button type="button" class="btn-primary" data-action="open-order-modal" data-product="Vanya M8" data-i18n="products.m8.orderCta">Pesan via WhatsApp</button>
+                </div>
+              </div>
+              <div class="feature-banner-dark__media">
+                <img src="./assets/images/m8-n.webp" alt="Foto produk Vanya M8" data-i18n-alt="products.m8.imgAlt" width="1200" height="607" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shopee-products" class="section" aria-labelledby="shopee-heading">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="shopee-heading" class="section-title" data-i18n="products.shopee.heading">Produk Terverifikasi di Shopee</h2>
+            <p class="section-subtitle" data-i18n="products.shopee.subheading">Etalase terverifikasi dari toko resmi Shopee kami — periksa harga, promo, dan stok terbaru langsung di halaman produk.</p>
+            <p id="shopee-meta" class="text-muted text-mono tabular-nums"></p>
+          </header>
+
+          <div id="shopee-product-grid" class="shopee-grid" aria-label="Daftar produk terverifikasi dari toko Shopee resmi" data-i18n-aria-label="a11y.shopeeCatalog"></div>
+
+          <div class="shopee-footer">
+            <p class="shopee-disclaimer" data-i18n="products.shopee.disclaimer">Harga, promo, rating, dan ketersediaan stok dapat berubah sewaktu-waktu di Shopee.</p>
+            <div id="shopee-store-cta"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stores" class="section" aria-labelledby="stores-heading">
+        <div class="container">
+          <header class="section-header">
+            <h2 id="stores-heading" class="section-title" data-i18n="stores.heading">Jaringan Toko Resmi</h2>
+            <p class="section-subtitle" data-i18n="stores.subheading">Belanja langsung melalui mitra toko resmi kami.</p>
+          </header>
+
+          <div id="stores-grid" class="product-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <img class="site-footer__logo" src="./assets/images/logo-care.webp" alt="VANYA Care" width="800" height="304" loading="lazy" />
+            <p class="text-muted" data-i18n="footer.tagline">Layanan pelanggan dan katalog resmi VANYA Care untuk NCom.</p>
+          </div>
+          <div>
+            <h2 class="site-footer__heading" data-i18n="stores.heading">Jaringan Toko Resmi</h2>
+            <p class="text-muted" data-i18n="footer.supportNote">Ketersediaan stok, harga, dan ketentuan garansi mengikuti kebijakan terbaru masing-masing toko resmi.</p>
+          </div>
+        </div>
+        <div class="site-footer__bottom">
+          <p data-i18n="footer.rights">© 2026 VANYA Care for NCom. Seluruh hak cipta dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="modal-order" aria-labelledby="modal-order-title">
+    <div class="dialog__header">
+      <h2 id="modal-order-title" class="dialog__title" data-i18n="modal.orderTitle">Formulir Pemesanan WhatsApp</h2>
+      <button type="button" class="dialog__close" data-action="close-modal" aria-label="Tutup" data-i18n-aria-label="modal.closeCta">×</button>
+    </div>
+    <form id="order-form" class="dialog__body" novalidate>
+      <p id="order-config-warning" class="alert-warning" role="alert" hidden data-i18n="modal.configMissingWarning">Pemesanan WhatsApp belum aktif. Hubungi admin toko untuk konfigurasi nomor CS.</p>
+      <p id="order-error" class="alert-warning" role="alert" hidden></p>
+
+      <div class="form-group">
+        <label for="order-name" data-i18n="modal.nameLabel">Nama Lengkap</label>
+        <input id="order-name" name="name" type="text" autocomplete="name" required placeholder="Masukkan nama Anda" data-i18n-placeholder="modal.namePlaceholder" />
+      </div>
+
+      <div class="form-group">
+        <label for="order-product" data-i18n="modal.productLabel">Produk Pilihan</label>
+        <input id="order-product" name="product" type="text" readonly />
+      </div>
+
+      <div class="form-group">
+        <label for="order-note" data-i18n="modal.noteLabel">Catatan Tambahan (Opsional)</label>
+        <textarea id="order-note" name="note" rows="3" placeholder="Contoh: warna, jumlah unit, atau pertanyaan lain" data-i18n-placeholder="modal.notePlaceholder"></textarea>
+      </div>
+
+      <div class="dialog__footer">
+        <button type="button" class="btn-secondary" data-action="close-modal" data-i18n="modal.closeCta">Tutup</button>
+        <button type="submit" id="order-submit" class="btn-primary" data-i18n="modal.submitCta">Lanjut ke WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
