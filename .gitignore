@@ -1,0 +1,15 @@
+# Local environment files (Twelve-Factor Factor III)
+.env
+.env.local
+.env.*.local
+
+# Generated runtime configuration (built from env vars via scripts/build-config.mjs)
+config.js
+
+# Deployment & tooling artifacts
+.vercel
+node_modules
+
+# OS metadata
+.DS_Store
+Thumbs.db

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "title": "VANYA Care – Official Customer Service & Store",
+    "description": "Portal layanan pelanggan, pemesanan produk Vanya M8 dan katalog pilihan, serta direktori toko resmi Shopee NCom, NHNP Office, dan SHINGHAO Home Made."
+  },
+  "nav": {
+    "brand": "VANYA Care",
+    "services": "Layanan",
+    "products": "Produk",
+    "stores": "Toko Resmi",
+    "contact": "Hubungi CS",
+    "openMenu": "Buka menu navigasi",
+    "closeMenu": "Tutup menu navigasi",
+    "switchLanguage": "Ganti bahasa"
+  },
+  "hero": {
+    "eyebrow": "Layanan Resmi VANYA Care untuk NCom",
+    "title": "Layanan Pelanggan & Katalog Resmi",
+    "subtitle": "Dapatkan bantuan pesanan Shopee, informasi garansi, serta pemesanan produk Vanya M8 dan koleksi pilihan langsung melalui tim resmi kami.",
+    "ctaPrimary": "Lihat Produk",
+    "ctaSecondary": "Konsultasi CS",
+    "imageAlt": "Banner layanan pelanggan resmi VANYA Care"
+  },
+  "services": {
+    "heading": "Layanan Kami",
+    "subheading": "Pendampingan lengkap dari pertanyaan produk hingga dukungan purna jual.",
+    "tabSupport": "Dukungan CS",
+    "tabPreorder": "Pre-Order",
+    "tabWarranty": "Garansi",
+    "supportDesc": "Tim VANYA Care siap membantu pertanyaan seputar pesanan di Shopee NCom, NHNP Office, dan SHINGHAO Home Made.",
+    "preorderDesc": "Pesan produk pilihan lebih awal dengan konfirmasi stok yang jelas dan pembaruan pengiriman langsung.",
+    "warrantyDesc": "Panduan klaim garansi resmi, pengecekan unit, dan perawatan agar perangkat tetap optimal.",
+    "supportItems": {
+      "item1": "Respon cepat melalui kanal WhatsApp resmi",
+      "item2": "Bantuan pemilihan model dan varian warna",
+      "item3": "Informasi ketersediaan stok terkini",
+      "item4": "Panduan klaim garansi dan purna jual"
+    }
+  },
+  "products": {
+    "heading": "Katalog Produk",
+    "subheading": "Seluruh produk resmi dengan gambar teroptimasi WebP agar ringan dan cepat di perangkat mobile.",
+    "m8": {
+      "name": "Vanya M8",
+      "badge": "Unggulan",
+      "priceLabel": "Hubungi untuk harga terbaru",
+      "summary": "Seri Vanya M8 dirancang untuk penggunaan harian yang praktis dengan tampilan modern.",
+      "specsTitle": "Ringkasan Spesifikasi Vanya M8",
+      "spec1Label": "Seri",
+      "spec1Val": "Vanya M8 Series",
+      "spec2Label": "Pilihan Warna",
+      "spec2Val": "Hitam, Putih",
+      "spec3Label": "Garansi",
+      "spec3Val": "Dukungan resmi melalui toko partner",
+      "colorLabel": "Pilih Warna",
+      "colorBlack": "Hitam",
+      "colorWhite": "Putih",
+      "orderCta": "Pesan via WhatsApp",
+      "detailCta": "Lihat Detail",
+      "imgAlt": "Foto produk Vanya M8"
+    },
+    "items": {
+      "earphone": { "name": "Earphone", "desc": "Aksesori audio harian yang ringkas dan nyaman dibawa.", "imgAlt": "Foto produk Earphone" },
+      "lunchbox": { "name": "Kotak Makan MBG", "desc": "Wadah bekal praktis untuk aktivitas kerja dan sekolah.", "imgAlt": "Foto produk Kotak Makan MBG" },
+      "oil": { "name": "Minyak Goreng", "desc": "Kebutuhan pokok dapur pilihan untuk rumah tangga.", "imgAlt": "Foto produk Minyak Goreng" },
+      "mypocket": { "name": "My Pocket", "desc": "Organizer ringkas untuk menyimpan kebutuhan harian.", "imgAlt": "Foto produk My Pocket" },
+      "pouch": { "name": "Pouch Bag", "desc": "Tas pouch minimalis untuk aksesori dan perlengkapan kecil.", "imgAlt": "Foto produk Pouch Bag" }
+    },
+    "prevSlide": "Slide sebelumnya",
+    "nextSlide": "Slide berikutnya",
+    "slideDot": "Tampilkan slide {index}",
+    "emptyGallery": "Galeri gambar belum tersedia untuk produk ini."
+  },
+  "stores": {
+    "heading": "Jaringan Toko Resmi",
+    "subheading": "Belanja langsung melalui mitra toko Shopee resmi kami.",
+    "ncomName": "Shopee NCom",
+    "ncomDesc": "Toko resmi utama untuk koleksi produk lengkap dan konsultasi langsung.",
+    "nhnpName": "NHNP Office",
+    "nhnpDesc": "Mitra resmi untuk kebutuhan pemesanan dan ketersediaan stok.",
+    "shinghaoName": "SHINGHAO Home Made",
+    "shinghaoDesc": "Mitra resmi dengan layanan ramah dan konfirmasi pesanan cepat.",
+    "visitCta": "Kunjungi Toko",
+    "unavailable": "Tautan toko belum dikonfigurasi"
+  },
+  "modal": {
+    "orderTitle": "Formulir Pemesanan WhatsApp",
+    "infoTitle": "Informasi Layanan & Produk",
+    "nameLabel": "Nama Lengkap",
+    "namePlaceholder": "Masukkan nama Anda",
+    "productLabel": "Produk Pilihan",
+    "noteLabel": "Catatan Tambahan (Opsional)",
+    "notePlaceholder": "Contoh: warna, jumlah unit, atau pertanyaan lain",
+    "submitCta": "Lanjut ke WhatsApp",
+    "closeCta": "Tutup",
+    "configMissingWarning": "Nomor WhatsApp belum dikonfigurasi di environment variable (WHATSAPP_NUMBER). Silakan isi file .env atau pengaturan Vercel lalu build ulang.",
+    "waGreeting": "Halo VANYA Care, saya {name} ingin menanyakan atau memesan {product}. Catatan: {note}",
+    "waDefaultNote": "Tidak ada catatan tambahan."
+  },
+  "errors": {
+    "nameRequired": "Nama wajib diisi sebelum melanjutkan.",
+    "nameTooShort": "Nama minimal terdiri dari 2 karakter.",
+    "invalidWhatsappConfig": "Konfigurasi nomor WhatsApp tidak valid. Pesanan belum dapat dibuka.",
+    "popupBlocked": "Jendela WhatsApp diblokir oleh browser. Izinkan pop-up untuk situs ini lalu coba lagi."
+  },
+  "footer": {
+    "tagline": "Layanan pelanggan dan katalog resmi VANYA Care untuk NCom.",
+    "rights": "© 2026 VANYA Care for NCom. Seluruh hak cipta dilindungi.",
+    "supportNote": "Ketersediaan stok, harga, dan ketentuan garansi mengikuti kebijakan terbaru masing-masing toko resmi."
+  },
+  "a11y": {
+    "skipToContent": "Lewati ke konten utama",
+    "mainNav": "Navigasi utama",
+    "productCarouselM8": "Galeri gambar produk Vanya M8",
+    "decorativeImg": "Gambar dekoratif"
+  }
+}

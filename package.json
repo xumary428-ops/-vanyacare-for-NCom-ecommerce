@@ -1,0 +1,26 @@
+{
+  "name": "vanyacare-for-ncom-ecommerce",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=12.0.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12.31.0",
+      "onFail": "warn"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-config.mjs",
+    "build:config": "node scripts/build-config.mjs",
+    "dev": "node scripts/build-config.mjs && python3 -m http.server 8000",
+    "check": "node scripts/validate.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
