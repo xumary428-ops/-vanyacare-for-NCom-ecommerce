@@ -27,3 +27,23 @@ git revert <commit-hash>
 git push origin main
 ```
 `git revert` aman digunakan karena tidak menulis ulang riwayat commit publik.
+
+### Build Vercel Gagal: `ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE` & Peringatan Node.js `26.x`
+
+**Gejala**
+Saat *deploy* `v1.2.1` di Vercel, log build menampilkan:
+
+```text
+Warning: Due to "engines": { "node": "22.x" } in your package.json file, the Node.js Version defined in your Project Settings ("26.x") will not apply, Node.js Version "22.x" will be used instead.
+Error: ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE: Cannot update packageManagerDependencies with "frozen-lockfile" because the lockfile is not up to date
+```
+
+**Penyebab**
+- `package.json` menetapkan `"engines": { "node": "22.x" }` sehingga menimpa Vercel Project Settings (`"26.x"`).
+- `package.json` menyematkan `packageManager` / `devEngines.packageManager` pada pnpm 12, sementara `pnpm-lock.yaml` tidak memiliki bagian `packageManagerDependencies` pada proyek *zero-dependency* ini.
+
+**Solusi (sudah diterapkan sejak `v1.2.2`)**
+1. Set `"engines": { "node": "26.x" }` di `package.json`.
+2. Hapus `packageManager` dan `devEngines.packageManager` dari `package.json`.
+3. Pada `vercel.json`, lewati `installCommand` dan jalankan `buildCommand`: `node scripts/build-config.mjs`.
+4. Jalankan `node scripts/validate.mjs` sebelum *commit* dan *push*.

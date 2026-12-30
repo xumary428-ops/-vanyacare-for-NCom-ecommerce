@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm run build",
+  "installCommand": "node -e \"console.log('Zero dependencies: skipping package install')\"",
+  "buildCommand": "node scripts/build-config.mjs",
   "outputDirectory": "public",
   "headers": [
     {

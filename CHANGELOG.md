@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.2.2] - 2026-12-30
+
+### Diperbaiki
+- **`package.json` — Konflik Versi Node.js di Vercel**: Menyelaraskan `"version"` ke `"1.2.2"` dan `"engines": { "node": "26.x" }` agar sesuai dengan Vercel Project Settings (`"26.x"`), sehingga peringatan *override* ke Node.js `22.x` tidak lagi muncul.
+- **`package.json` — `ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE`**: Menghapus field `packageManager` dan `devEngines.packageManager` dari `package.json` agar pnpm 12 tidak gagal memperbarui `packageManagerDependencies` pada proyek statis *zero-dependency* ini.
+- **`vercel.json` — Build Zero-Dependency**: Melewati langkah install paket yang tidak diperlukan (`installCommand`) dan menjalankan `node scripts/build-config.mjs` langsung pada `buildCommand` agar bebas error lockfile lintas versi pnpm.
+
+### Ditambahkan
+- **`scripts/validate.mjs` — *Regression Guard***: Menambahkan pengaman yang menolak `packageManager`/`devEngines.packageManager` tanpa blok `packageManagerDependencies:` di `pnpm-lock.yaml`, serta memastikan `"engines.node": "26.x"`.
+
+### Tidak Berubah
+- Arsitektur statis `public/`, CSS Cascade Layers, native ES Modules, dan 6 listing terverifikasi Shopee (`1276562335`) tetap utuh tanpa perubahan.
+
 ## [1.2.1] - 2026-12-30
 
 ### Changed

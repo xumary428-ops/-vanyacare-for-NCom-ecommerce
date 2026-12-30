@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Static validator for VanyaCare for NCom E-Commerce (v1.2.1).
- * Checks structure, package/vercel config, locale parity, security hygiene, and asset references.
+ * Static validator for VanyaCare for NCom E-Commerce (v1.2.2).
+ * Checks structure, package/vercel config (+ pnpm lockfile regression guard),
+ * locale parity, security hygiene, and asset references.
  */
 
 import fs from 'node:fs';
@@ -92,19 +93,49 @@ for (const rel of requiredFiles) {
   check(fs.existsSync(path.join(ROOT, rel)), `Missing required file: ${rel}`);
 }
 
-// 2. package.json & Vercel warning hygiene
+// 2. package.json & vercel.json contract (+ pnpm lockfile regression guard)
 const pkg = readJson('package.json');
 if (pkg) {
-  check(pkg.version === '1.2.1', `Expected package.json version "1.2.1", got "${pkg.version}"`);
+  check(pkg.version === '1.2.2', `Expected package.json version "1.2.2", got "${pkg.version}"`);
   check(pkg.type === 'module', 'package.json must set "type": "module"');
-  check(/^\d+\.x$/.test(pkg.engines?.node || ''), `engines.node must be pinned major like "22.x", got "${pkg.engines?.node}"`);
-  check(pkg.packageManager === 'pnpm@12.16.1', `packageManager should be "pnpm@12.16.1", got "${pkg.packageManager}"`);
-  check(pkg.devEngines?.packageManager?.version === '>=12.16.1', `devEngines.packageManager.version should be ">=12.16.1", got "${pkg.devEngines?.packageManager?.version}"`);
+  check(
+    pkg.engines?.node === '26.x',
+    `engines.node must be "26.x" to match Vercel Project Settings, got "${pkg.engines?.node}"`
+  );
+
+  // Guard against ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE on Vercel:
+  // packageManager / devEngines.packageManager MUST NOT be defined unless
+  // pnpm-lock.yaml contains a matching `packageManagerDependencies:` block.
+  const hasPackageManagerField =
+    Object.prototype.hasOwnProperty.call(pkg, 'packageManager') &&
+    pkg.packageManager !== undefined &&
+    pkg.packageManager !== null &&
+    String(pkg.packageManager).trim() !== '';
+
+  const hasDevEnginesPackageManager =
+    pkg.devEngines !== null &&
+    typeof pkg.devEngines === 'object' &&
+    Object.prototype.hasOwnProperty.call(pkg.devEngines, 'packageManager') &&
+    pkg.devEngines.packageManager !== undefined &&
+    pkg.devEngines.packageManager !== null;
+
+  if (hasPackageManagerField || hasDevEnginesPackageManager) {
+    const lockPath = path.join(ROOT, 'pnpm-lock.yaml');
+    const lockText = fs.existsSync(lockPath) ? fs.readFileSync(lockPath, 'utf8') : '';
+    const hasPmDeps = /^packageManagerDependencies\s*:/m.test(lockText);
+    check(
+      hasPmDeps,
+      'package.json defines packageManager/devEngines.packageManager without a "packageManagerDependencies:" block in pnpm-lock.yaml (causes fatal ERR_PNPM_FROZEN_LOCKFILE_WITH_OUTDATED_LOCKFILE on Vercel).'
+    );
+  }
 }
 
 const vercel = readJson('vercel.json');
 if (vercel) {
-  check(vercel.outputDirectory === 'public', `vercel.json outputDirectory must be "public", got "${vercel.outputDirectory}"`);
+  check(
+    vercel.outputDirectory === 'public',
+    `vercel.json outputDirectory must be "public", got "${vercel.outputDirectory}"`
+  );
 }
 
 // 3. Locale key parity
